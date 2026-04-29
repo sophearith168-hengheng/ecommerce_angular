@@ -1,0 +1,61 @@
+<div class="container my-5" *ngIf="order">
+  <div class="card">
+    <div class="card-header bg-primary text-white text-center">
+      <h2>RinCommerce</h2>
+      <h4>Order Information</h4>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <h5>Order Details</h5>
+          <p><strong>Order Number:</strong> {{ order._id }}</p>
+          <p><strong>Date:</strong> {{ order.date }}</p>
+          <p><strong>Status:</strong> {{ order.status | titlecase }}</p>
+        </div>
+        <div class="col-md-6">
+          <h5>Customer Information</h5>
+          <p><strong>Name:</strong> {{ order.customer.name }}</p>
+          <p><strong>Email:</strong> {{ order.customer.email }}</p>
+          <p><strong>Address:</strong> {{ order.customer.address }}</p>
+        </div>
+      </div>
+
+      <table class="table table-bordered mt-4">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of order.items">
+            <td>{{ item.product.title }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>${{ item.product.price.toFixed(2) }}</td>
+            <td>${{ (item.product.price * item.quantity).toFixed(2) }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="row">
+        <div class="col-md-6 offset-md-6">
+          <p><strong>Subtotal:</strong> ${{ order.total.toFixed(2) }}</p>
+          <p><strong>Grand Total:</strong> ${{ order.total.toFixed(2) }}</p>
+          <p><strong>Total in KHR:</strong> {{ order.total | usdToKhr }}</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-primary" (click)="goHome()">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+    <div class="card-footer text-center">
+      <p>Thank you for your business!</p>
+      <p>Kimhong Rin</p>
+    </div>
+  </div>
+</div>
